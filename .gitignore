@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+.codebase-memory/
+
+.DS_Store
+__pycache__/
+/CFStudio-*.zip
+
+/dist/CabinetFlow.rhp

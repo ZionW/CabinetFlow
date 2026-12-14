@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><TargetFramework>net7.0</TargetFramework><NuGetAudit>false</NuGetAudit><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><AssemblyName>CabinetFlow</AssemblyName><Version>0.15.0</Version><EnableDefaultCompileItems>true</EnableDefaultCompileItems></PropertyGroup>
+<PropertyGroup><RhinoPath Condition="'$(RhinoPath)' == '' and '$(OS)' != 'Windows_NT'">/Applications/Rhino 8.app/Contents/Frameworks/RhCore.framework/Versions/A/Resources</RhinoPath><RhinoPath Condition="'$(RhinoPath)' == ''">$(ProgramFiles)/Rhino 8/System</RhinoPath></PropertyGroup>
+<ItemGroup><Reference Include="Rhino.UI"><HintPath>$(RhinoPath)/Rhino.UI.dll</HintPath><Private>false</Private></Reference><Reference Include="RhinoCommon"><HintPath>$(RhinoPath)/RhinoCommon.dll</HintPath><Private>false</Private></Reference><Reference Include="Eto"><HintPath>$(RhinoPath)/Eto.dll</HintPath><Private>false</Private></Reference><Reference Include="System.Drawing.Common"><HintPath>$(RhinoPath)/System.Drawing.Common.dll</HintPath><Private>false</Private></Reference></ItemGroup>
+<Target Name="Package" AfterTargets="Build"><Copy SourceFiles="$(TargetPath)" DestinationFiles="../dist/CabinetFlow.rhp" /></Target>
+</Project>

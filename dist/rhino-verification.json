@@ -1,0 +1,15 @@
+{
+  "roundtrip_3dm_objects": 43, 
+  "valid_closed_solids": 43, 
+  "native_move_detection": true, 
+  "parameter_dimensions_mm": [
+    1800, 
+    2400, 
+    600
+  ], 
+  "document_units": "Centimeters", 
+  "regeneration_counts": [
+    43, 
+    43
+  ]
+}
