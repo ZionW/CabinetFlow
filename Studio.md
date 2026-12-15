@@ -1,4 +1,4 @@
-# CFStudio 0.15 ｜ 系統櫃設計
+# CFStudio 0.16 ｜ 系統櫃設計
 
 在 Rhino 執行 RunPythonScript，選 load-studio.py，或直接在外掛管理員載入 dist/CFStudio.rhp。與舊版共用板件資料，新櫃一律使用 CFStudio 系列指令，以免舊版重新生成時遺失新參數。
 

@@ -23,11 +23,11 @@ public sealed partial class Editor
         var placeSocket=new CheckBox{Text="放置插座"};
         var reset=new Button{Text="本格恢復等距"};
         var edit=new Button{Text="編輯本格配件"};
-        var layout=new DynamicLayout{Padding=5,Spacing=new Size(8,8)};
+        var layout=new DynamicLayout{Padding=5,Spacing=new Size(5,5)};
         var expand=new CheckBox{Text="放大預覽"};
         expand.CheckedChanged+=(_,_)=>{
             if(tabs.Parent is Splitter splitter){
-                splitter.Position=expand.Checked==true?0:490;
+                splitter.Position=expand.Checked==true?0:440;
                 tabs.Visible=expand.Checked!=true;
             }
             canvas.Invalidate();
@@ -83,14 +83,14 @@ public sealed partial class Editor
         dimensions.CheckedChanged+=(_,_)=>canvas.Invalidate();
         names.CheckedChanged+=(_,_)=>canvas.Invalidate();
         void UpdateView(){
-            if(loading||applyingTemplate||current<0)return;
+            if(loading||applyingTemplate||locale.Updating||current<0)return;
             bool elevation=view.SelectedIndex==0;
             bool interior=elevation&&doorsVisible.Checked!=true;
             swing.Enabled=doorsVisible.Checked==true&&view.SelectedIndex!=1;
             doorsVisible.Enabled=view.SelectedIndex!=1;
             reset.Enabled=interior;
             if(!interior)placeSocket.Checked=false;
-            try{Read();parts=Planner.Build(spec);note.Text=view.SelectedIndex==2?"按住並拖曳以旋轉櫃體":$"第 {current+1} 格　"+(interior&&spec.Cell(current).Shelves>0?"拖曳綠色層板可調整高度":"雙擊櫃格可調整配件");}
+            try{Read();parts=Planner.Build(spec);note.Text=view.SelectedIndex==2?UiLocale.Text("按住並拖曳以旋轉櫃體"):string.Format(UiLocale.Text("第 {0} 格"),current+1)+"  "+UiLocale.Text(interior&&spec.Cell(current).Shelves>0?"拖曳綠色層板可調整高度":"雙擊櫃格可調整配件");}
             catch(Exception ex){parts.Clear();note.Text=ex.Message;}
 
             canvas.Invalidate();

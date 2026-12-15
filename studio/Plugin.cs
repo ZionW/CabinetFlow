@@ -11,8 +11,13 @@ using Eto.Forms;
 using Color = System.Drawing.Color;
 using Command = Rhino.Commands.Command;
 [assembly: Guid("74c84dec-9ceb-465f-a850-2208cc58c424")]
+[assembly: Rhino.PlugIns.PlugInDescription(Rhino.PlugIns.DescriptionType.Icon, "CFStudio.Icon.ico")]
 namespace CabinetFlow;
-public sealed class CabinetFlowPlugin : Rhino.PlugIns.PlugIn { }
+public sealed class CabinetFlowPlugin : Rhino.PlugIns.PlugIn
+{
+    internal static CabinetFlowPlugin? Instance { get; private set; }
+    public CabinetFlowPlugin() => Instance = this;
+}
 
 public static class DocumentModel
 {

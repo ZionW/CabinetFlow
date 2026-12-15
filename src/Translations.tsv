@@ -1,0 +1,126 @@
+系統櫃生成器	Cabinet designer	収納家具デザイナー	수납장 설계
+並排與 L 型配置	Straight and L-shaped runs	直列・L字配置	직선 및 L자 배치
+操作說明	Help	使い方	도움말
+關閉	Close	閉じる	닫기
+help1~選擇櫃體類型，以毫米設定尺寸。	Select a cabinet type and set its dimensions in millimetres.	家具の種類を選び、寸法を mm で入力します。	수납장 유형을 선택하고 치수를 mm로 입력합니다.
+help2~在配件頁設定層板、門片與五金。在內立面拖曳層板可調整高度。	Use Fittings to set shelves, doors and hardware. Drag a shelf in the interior elevation to move it.	「金物・内部」で棚板や扉を設定します。内部立面で棚板をドラッグすると移動できます。	내부 구성 탭에서 선반과 문을 설정합니다. 내부 입면에서 선반을 끌어 이동할 수 있습니다.
+help3~在立面關閉門片、勾選放置插座，再點選背板。	In elevation, turn off doors, enable Place outlet and click the back panel.	立面で扉を非表示にし、「コンセント配置」をオンにして背板をクリックします。	입면에서 문을 숨기고 콘센트 배치를 켠 뒤 뒤판을 클릭합니다.
+help4~生成後指定插入點。透視視窗顯示 3D，Top 顯示同基準點的平面配置。	Generate and pick the insertion point. Perspective shows 3D; Top shows the plan at the same origin.	生成後に挿入点を指定します。透視図に 3D、上面図に同じ原点の平面図を表示します。	생성 후 삽입점을 지정합니다. 투시도에는 3D, 상면도에는 같은 원점의 평면도가 표시됩니다.
+help5~用 CFStudioEdit 編輯櫃體、CFStudioRun 排列櫃體，以及 CFStudioSheet 和 CFStudioLayout 出圖。	Use CFStudioEdit to revise a cabinet, CFStudioRun for a cabinet run, and CFStudioSheet and CFStudioLayout for drawings.	編集は CFStudioEdit、連結配置は CFStudioRun、作図は CFStudioSheet と CFStudioLayout を使います。	편집은 CFStudioEdit, 연속 배치는 CFStudioRun, 도면은 CFStudioSheet 및 CFStudioLayout을 사용합니다.
+1 尺寸	1 Size	1 寸法	1 치수
+2 櫃體	2 Case	2 本体	2 본체
+3 配件	3 Fittings	3 金物・内部	3 내부 구성
+4 分格	4 Bays	4 区画	4 구획
+5 材質	5 Finish	5 仕上げ	5 마감
+6 檢查	6 Check	6 検証	6 검사
+櫃體類型	Cabinet type	家具の種類	수납장 유형
+衣櫃	Wardrobe	ワードローブ	옷장
+書櫃	Bookcase	本棚	책장
+餐邊櫥櫃	Sideboard	サイドボード	사이드보드
+廚房地櫃	Kitchen base	キッチン下台	주방 하부장
+廚房吊櫃	Wall cabinet	吊戸棚	주방 상부장
+鞋櫃	Shoe cabinet	下駄箱	신발장
+水槽	Sink	シンク	싱크대
+爐具	Cooktop	コンロ	쿡탑
+洗碗機	Dishwasher	食器洗い機	식기세척기
+冰箱	Refrigerator	冷蔵庫	냉장고
+轉角盲櫃	Blind corner	ブラインドコーナー	블라인드 코너장
+寬度	Width	幅	너비
+深度	Depth	奥行	깊이
+高度（含底座）	Height with base	台輪込み高さ	받침 포함 높이
+離地高度	Height above floor	床からの高さ	바닥 위 높이
+旋轉角度（°）	Rotation (°)	回転角度（°）	회전각(°)
+板厚	Panel thickness	板厚	판 두께
+背板厚	Back thickness	背板厚	뒤판 두께
+底座高度	Base height	台輪高さ	받침 높이
+門縫	Door gap	扉の目地	문 간격
+櫃內前縮	Front inset	前面からの後退	전면 후퇴
+檯面厚	Worktop thickness	天板厚	상판 두께
+作用櫃格（由左至右）	Bay from left	区画（左から）	구획(왼쪽부터)
+層板數	Shelf count	棚板数	선반 수
+格寬比例	Bay width ratio	区画の幅比率	구획 너비 비율
+門片	Door swing	扉の開き	문 열림
+門片樣式	Door style	扉の種類	문 스타일
+外蓋式門片／抽屜前板	Overlay fronts	かぶせ扉・引出し前板	덮개형 문·서랍 앞판
+門片／抽屜把手	Handle	取っ手	손잡이
+無	None	なし	없음
+左開	Left hinged	左吊元	왼쪽 경첩
+右開	Right hinged	右吊元	오른쪽 경첩
+雙開	Double doors	両開き	양문
+平板	Slab	フラット	평판
+框玻璃	Framed glass	框ガラス	프레임 유리
+格柵	Slatted	格子	격자
+推拉	Sliding	引き戸	미닫이
+上掀	Lift-up	跳ね上げ	상향 개폐
+無把手	Handleless	取っ手なし	손잡이 없음
+圓鈕	Knob	つまみ	원형 손잡이
+橫式拉把	Horizontal pull	横引手	가로 손잡이
+直式拉把	Vertical pull	縦引手	세로 손잡이
+在本格背板放置插座面板（120 × 70 mm）	Back panel outlet (120 × 70 mm)	背板コンセント（120 × 70 mm）	뒤판 콘센트(120 × 70 mm)
+插座左側距本格內側	Outlet X offset	コンセント横位置	콘센트 가로 위치
+插座底邊距櫃底	Outlet Z offset	コンセント高さ	콘센트 높이
+抽屜數（從底部向上）	Drawer count	引出し数（下から）	서랍 수(아래부터)
+每抽高度	Drawer height	引出し高さ	서랍 높이
+抽屜指縫	Finger gap	指掛け隙間	손가락 틈
+指縫在抽屜上方	Gap above drawer	上側に指掛け	서랍 위 틈
+生成吊衣桿（簡化五金）	Clothes rail	ハンガーパイプ	옷걸이 봉
+生成格狀抽盤	Divided pull-out tray	仕切りトレー	칸막이 인출 트레이
+抽盤格數：橫 × 深	Tray columns × rows	トレー区画：幅 × 奥行	트레이 칸 수(가로 × 세로)
+抽盤側板高度	Tray side height	トレー側板高さ	트레이 측판 높이
+生成檯面	Add worktop	天板を追加	상판 추가
+生成踢腳板	Add plinth	台輪を追加	받침 추가
+直向分格	Vertical bays	縦区画	세로 구획
+櫃體表面顏色	Cabinet finish	本体の仕上げ	본체 마감
+原板長向對應	Grain direction	木目方向	결 방향
+淺木紋	Light wood	明るい木目	밝은 나뭇결
+深木紋	Dark wood	濃い木目	어두운 나뭇결
+白色	White	白	흰색
+灰色	Grey	グレー	회색
+長邊	Long edge	長辺	긴 변
+短邊	Short edge	短辺	짧은 변
+無方向	None	指定なし	지정 없음
+立面	Elevation	立面	입면
+2D 平面圖	2D plan	2D 平面図	2D 평면도
+透視圖	Perspective	透視図	투시도
+顯示門片	Doors	扉を表示	문 표시
+門向虛線	Swing marks	開き記号	열림 기호
+顯示尺寸	Dimensions	寸法	치수
+顯示物件名稱	Names	部材名	부재 이름
+細部標註	Details	詳細寸法	상세 치수
+放大預覽	Expand preview	プレビュー拡大	미리보기 확대
+放置插座	Place outlet	コンセント配置	콘센트 배치
+完整顯示	Fit	全体表示	전체 보기
+本格恢復等距	Even shelf spacing	棚間隔を均等に	선반 간격 균등
+編輯本格配件	Edit bay fittings	区画の金物を編集	구획 구성 편집
+檢查尺寸與板件碰撞	Check fit and clashes	寸法と干渉を確認	치수 및 간섭 검사
+確認／生成	Generate	生成	생성
+取消	Cancel	キャンセル	취소
+參數檢查	Check parameters	設定を確認	설정 검사
+並排／L 型配置	Cabinet run	連結配置	연속 배치
+加入櫃體	Add cabinet	家具を追加	수납장 추가
+複製	Duplicate	複製	복제
+上移	Move up	上へ	위로
+下移	Move down	下へ	아래로
+移除	Remove	削除	제거
+編輯尺寸與配件	Edit cabinet	家具を編集	수납장 편집
+水槽＋收納＋洗碗機	Sink + storage + dishwasher	シンク＋収納＋食洗機	싱크대 + 수납장 + 식기세척기
+三座衣櫃	Three wardrobes	ワードローブ3台	옷장 3개
+生成整排	Generate run	連結家具を生成	연속 배치 생성
+第幾座後轉彎	Turn after cabinet	曲がる位置	회전 위치
+櫃間距 mm	Gap (mm)	家具間隔 (mm)	장 간격(mm)
+內轉角收口 mm	Inside filler (mm)	内角フィラー (mm)	안쪽 마감재(mm)
+直排	Straight	直列	직선
+L 型向上（+90°）	L turn (+90°)	L字（+90°）	L자(+90°)
+L 型向下（−90°）	L turn (−90°)	L字（−90°）	L자(−90°)
+所有尺寸以 mm 輸入；建立時自動換算 Rhino 文件單位。	Enter millimetres. Rhino document units are applied on creation.	入力は mm。生成時に Rhino の単位に換算します。	mm로 입력합니다. 생성 시 Rhino 문서 단위로 변환합니다.
+更換類型會立即載入該類型的尺寸和配件。	Changing type loads its defaults.	種類を変えると初期設定を読み込みます。	유형을 바꾸면 기본 설정을 불러옵니다.
+點選格子，拖曳層板。雙擊櫃格可調整配件。	Select a bay and drag a shelf. Double-click a bay to edit it.	区画を選択して棚板をドラッグします。ダブルクリックで区画を編集します。	구획을 선택하고 선반을 끕니다. 두 번 클릭하면 편집합니다.
+背板寬逾 1220 mm 時依直隔板分片	Split backs over 1220 mm at dividers	幅1220 mm超の背板を仕切り位置で分割	1220 mm 초과 뒤판을 칸막이 위치에서 분할
+側板落地；頂底板夾於側板間。櫃體朝向局部 -Y。	Sides reach the floor. Top and bottom fit between sides. Front faces local −Y.	側板は床まで。上下板は側板の間。正面はローカル −Y。	측판은 바닥까지 이어집니다. 앞면은 로컬 −Y 방향입니다.
+每格可設定獨立配件。分格數改變後，新增格使用空格設定；縮減時移除超出範圍的格。可在右側預覽拖曳層板。	Fittings are per bay. New bays start empty. Drag shelves in the preview.	区画ごとに金物を設定できます。新規区画は空です。プレビューで棚を移動できます。	구획마다 부속을 설정합니다. 새 구획은 비어 있으며 미리보기에서 선반을 끌 수 있습니다.
+此版提供材質色與板件長邊方向資料，尚未產生木紋貼圖 UV。檯面與五金使用獨立顏色。	Sets panel colour and grain direction. Worktops and fittings have separate colours.	板の色と木目方向を設定します。天板と金物には個別の色があります。	판 색상과 결 방향을 설정합니다. 상판과 부속은 별도 색상입니다.
+設備預留依範本建立，請核對原廠圖。冰箱、洗碗機預留區不生成配件。	Verify appliance openings against the manufacturer's drawings. Appliance bays omit fittings.	機器の開口寸法はメーカー図面で確認してください。機器区画に金物は付きません。	가전 설치 공간은 제조사 도면을 확인하세요. 가전 구획에는 부속을 생성하지 않습니다.
+第 {0} 格	Bay {0}	区画 {0}	구획 {0}
+按住並拖曳以旋轉櫃體	Drag to orbit	ドラッグして回転	끌어서 회전
+拖曳綠色層板可調整高度	Drag a green shelf to adjust its height	緑の棚板をドラッグして高さを調整	초록색 선반을 끌어 높이 조정
+雙擊櫃格可調整配件	Double-click the bay to edit fittings	区画をダブルクリックして金物を編集	구획을 두 번 클릭해 부속 편집

@@ -21,8 +21,8 @@ public sealed class RunEditor : Dialog<bool>
 
     public RunEditor(CabinetSpec? first=null){
         Title="CFStudio 0.15 ｜ 並排與 L 型配置";
-        ClientSize=new Size(920,610);
-        Padding=16;
+        ClientSize=new Size(870,550);
+        Padding=10;
         var type=new DropDown{DataStore=Templates.Names.Concat(Kitchen.Types.Skip(1)).ToArray(),SelectedIndex=0};
         var append=new Button{Text="加入櫃體"};
         var duplicate=new Button{Text="複製"};
@@ -34,7 +34,7 @@ public sealed class RunEditor : Dialog<bool>
         var wardrobe=new Button{Text="三座衣櫃"};
         var ok=new Button{Text="生成整排"};
         var cancel=new Button{Text="取消"};
-        var left=new DynamicLayout{Spacing=new Size(6,10)};
+        var left=new DynamicLayout{Spacing=new Size(6,5)};
         left.AddSeparateRow(type,append);
         left.AddSeparateRow(kitchen,wardrobe);
         left.Add(list,true,true);
@@ -44,19 +44,24 @@ public sealed class RunEditor : Dialog<bool>
         left.AddRow(new Label{Text="第幾座後轉彎"},after);
         left.AddRow(new Label{Text="櫃間距 mm"},gap);
         left.AddRow(new Label{Text="內轉角收口 mm"},allowance);
-        var right=new DynamicLayout{Spacing=new Size(6,10)};
+        var right=new DynamicLayout{Spacing=new Size(6,5)};
         right.Add(canvas,true,true);
         right.AddRow(status);
-        var layout=new DynamicLayout{Spacing=new Size(16,12)};
+        var layout=new DynamicLayout{Spacing=new Size(10,7)};
         layout.AddRow(left,right);
         layout.AddSeparateRow(null,cancel,ok);
-        Content=layout;
+        var locale = new UiLocale();
+        locale.Track(layout);
+        var outer = new DynamicLayout { Spacing = new Size(6,5) };
+        outer.AddRow(locale.Toolbar(this, "並排與 L 型配置", () => Refresh(list.SelectedIndex)));
+        outer.Add(layout, true, true);
+        Content=outer;
         void Refresh(int index){
             after.MaxValue=Math.Max(1,units.Count-1);
             turn.Enabled=units.Count>=2;
             if(!turn.Enabled)turn.SelectedIndex=0;
             ok.Enabled=units.Count>0;
-            list.DataStore=units.Select((s,i)=>$"{i+1}  {s.Kind}   {s.Width:g} × {s.Depth:g} × {s.Height:g}").ToArray();
+            list.DataStore=units.Select((s,i)=>$"{i+1}  {UiLocale.Text(s.Kind)}   {s.Width:g} × {s.Depth:g} × {s.Height:g}").ToArray();
             list.SelectedIndex=Math.Min(index,units.Count-1);
             UpdatePlan();
         }
