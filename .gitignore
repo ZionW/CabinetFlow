@@ -7,3 +7,11 @@ __pycache__/
 /CFStudio-*.zip
 
 /dist/CabinetFlow.rhp
+
+# Historical local demo outputs
+/dist/CFStudio-0.15-L-Kitchen.3dm
+/dist/CabinetFlow-Demo.*
+/dist/SHA256SUMS.txt
+/dist/Sheets.3dm
+/dist/rhino-verification.json
+*.3dm.rhl
