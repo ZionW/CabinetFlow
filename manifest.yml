@@ -1,5 +1,5 @@
 name: CFStudio
-version: 0.16.0
+version: 0.16.2
 authors:
   - ZionW
 description: Test build of a system cabinet designer for Rhino, with 2D plans and 3D models.

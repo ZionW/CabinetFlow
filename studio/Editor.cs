@@ -28,20 +28,20 @@ public sealed partial class Editor : Dialog<bool>
     public Editor(CabinetSpec s):this(s,false){}
     public Editor(CabinetSpec s,bool allowRun)
     {
-        spec=s;Title="CabinetFlow｜系統櫃生成器 0.15";ClientSize=new Size(1100,660);Resizable=true;Padding=10;
+        spec=s;Title="CabinetFlow｜系統櫃生成器 0.15";ClientSize=new Size(820,660);Resizable=true;Padding=10;
         var basic=new DynamicLayout{Spacing=new Size(6,5),Padding=8};
-        basic.AddRow(new Label{Text="所有尺寸以 mm 輸入；建立時自動換算 Rhino 文件單位。",Wrap=WrapMode.Word});
-        foreach(var item in new[]{("寬度",s.Width),("高度（含底座）",s.Height),("深度",s.Depth),("離地高度",s.Elevation),("旋轉角度（°）",s.Angle)}) basic.AddRow(new Label{Text=item.Item1},Number(numbers,item.Item1,item.Item2,item.Item1.StartsWith("旋轉")?-360:0));
+
+        foreach(var item in new[]{("寬度",s.Width),("高度（含底座）",s.Height),("深度",s.Depth),("離地高度",s.Elevation),("旋轉角度（°）",s.Angle)}) basic.AddSeparateRow(new Label{Text=item.Item1,Width=185,Wrap=WrapMode.Word},Number(numbers,item.Item1,item.Item2,item.Item1.StartsWith("旋轉")?-360:0),null);
         var shell=new DynamicLayout{Spacing=new Size(6,5),Padding=8};
         foreach(var item in new[]{("板厚",s.Thickness),("背板厚",s.BackThickness),("底座高度",s.BaseHeight),("門縫",s.DoorGap),("櫃內前縮",s.FrontInset),("檯面厚",s.CounterThickness)}) shell.AddRow(new Label{Text=item.Item1},Number(numbers,item.Item1,item.Item2));
         var splitBack=new CheckBox{Text="背板寬逾 1220 mm 時依直隔板分片",Checked=s.SplitBack};
         splitBack.CheckedChanged+=(_,_)=>s.SplitBack=splitBack.Checked==true;
         shell.AddRow(splitBack);
         plinth.Checked=s.Plinth;counter.Checked=s.Counter;shell.AddRow(plinth);shell.AddRow(counter);
-        shell.AddRow(new Label{Text="側板落地；頂底板夾於側板間。櫃體朝向局部 -Y。",Wrap=WrapMode.Word});
+        shell.AddSeparateRow(new Label{Text="側板落地；頂底板夾於側板間。櫃體朝向局部 -Y。",Wrap=WrapMode.Word,Width=320});
         var split=new DynamicLayout{Spacing=new Size(6,5),Padding=8};
         split.AddRow(new Label{Text="直向分格",Wrap=WrapMode.Word},Number(numbers,"分格數",s.Columns,1,20,0));
-        split.AddRow(new Label{Text="每格可設定獨立配件。分格數改變後，新增格使用空格設定；縮減時移除超出範圍的格。可在右側預覽拖曳層板。",Wrap=WrapMode.Word});
+        split.AddSeparateRow(new Label{Text="每格可設定獨立配件。分格數改變後，新增格使用空格設定；縮減時移除超出範圍的格。可在右側預覽拖曳層板。",Wrap=WrapMode.Word,Width=320});
         var acc=new DynamicLayout{Spacing=new Size(6,4),Padding=8};
         acc.AddRow(new Label{Text="作用櫃格（由左至右）"},cells);
         acc.AddRow(new Label{Text="層板數"},Number(accessory,"shelves",0,0,30,0));
@@ -57,17 +57,17 @@ public sealed partial class Editor : Dialog<bool>
         acc.AddRow(new Label{Text="抽盤側板高度"},Number(accessory,"trayHeight",60,20));
         var mat=new DynamicLayout{Spacing=new Size(6,5),Padding=8};
         material.SelectedIndex=Math.Max(0,Array.IndexOf(new[]{"淺木紋","深木紋","白色","灰色"},s.Material));
-        mat.AddRow(new Label{Text="櫃體表面顏色"},material);mat.AddRow(new Label{Text="此版提供材質色與板件長邊方向資料，尚未產生木紋貼圖 UV。檯面與五金使用獨立顏色。",Wrap=WrapMode.Word});
+        mat.AddRow(new Label{Text="櫃體表面顏色"},material);mat.AddSeparateRow(new Label{Text="此版提供材質色與板件長邊方向資料，尚未產生木紋貼圖 UV。檯面與五金使用獨立顏色。",Wrap=WrapMode.Word,Width=320});
         var check=new DynamicLayout{Spacing=new Size(6,5),Padding=8};
         var validate=new Button{Text="檢查尺寸與板件碰撞"};validate.Click+=(_,_)=>{try{Read();var parts=Planner.Build(spec);var hits=Planner.Collisions(parts);status.Text=$"板件／五金 {parts.Count} 件，板材面積 {parts.Where(p=>p.Role!="Hardware").Sum(p=>p.Area):F3} m²，實體相交 {hits.Count} 對。\n"+string.Join("\n",hits.Take(6).Select(h=>$"{h.A.Name} ↔ {h.B.Name}"));}catch(Exception ex){status.Text=ex.Message;}};
-        check.AddRow(validate);check.AddRow(status);check.AddRow(new Label{Text="平立面 CFStudioSheet ／ 全案統計 CFStudioSchedule。估價 CFStudioQuote ／ 裁切 CFStudioCut ／ 拆單 CFStudioBOM；門片開合及抽屜拉出請執行 CFStudioMotion。",Wrap=WrapMode.Word});
+        check.AddRow(validate);check.AddRow(status);check.AddSeparateRow(new Label{Text="平立面 CFStudioSheet ／ 全案統計 CFStudioSchedule。估價 CFStudioQuote ／ 裁切 CFStudioCut ／ 拆單 CFStudioBOM；門片開合及抽屜拉出請執行 CFStudioMotion。",Wrap=WrapMode.Word,Width=320});
         grain.SelectedIndex=Array.IndexOf(grains,s.Grain);
         mat.AddRow(new Label{Text="原板長向對應"},grain);
         var kindNames=Templates.Names.Concat(Kitchen.Types.Skip(1)).ToArray();
         int selected=Array.IndexOf(kindNames,s.Kitchen=="一般"?s.Kind:s.Kitchen);
         var choice=new DropDown{DataStore=kindNames,SelectedIndex=selected};
-        basic.AddRow(new Label{Text="櫃體類型"},choice);
-        basic.AddRow(new Label{Text="更換類型會立即載入該類型的尺寸和配件。",Wrap=WrapMode.Word});
+        basic.AddSeparateRow(new Label{Text="櫃體類型",Width=185,Wrap=WrapMode.Word},choice,null);
+
         choice.SelectedIndexChanged+=(_,_)=>{
             int index=choice.SelectedIndex;
             if(index<0||locale.Updating)return;
@@ -83,13 +83,13 @@ public sealed partial class Editor : Dialog<bool>
             refreshPreview?.Invoke();
             status.Text="";
         };
-        basic.AddRow(new Label{Text="設備預留依範本建立，請核對原廠圖。冰箱、洗碗機預留區不生成配件。",Wrap=WrapMode.Word});
+
         basic.AddRow(null);shell.AddRow(null);split.AddRow(null);acc.AddRow(null);mat.AddRow(null);check.AddRow(null);
-        var tabs=new TabControl{Pages={new TabPage{Text="1 尺寸",Content=new Scrollable{Content=basic}},new TabPage{Text="2 櫃體",Content=new Scrollable{Content=shell}},new TabPage{Text="3 配件",Content=new Scrollable{Content=acc}},new TabPage{Text="4 分格",Content=split},new TabPage{Text="5 材質",Content=mat},new TabPage{Text="6 檢查",Content=check}}};
+        var tabs=new TabControl{Pages={new TabPage{Text="1 尺寸",Content=basic},new TabPage{Text="2 櫃體",Content=new Scrollable{Content=shell,ExpandContentWidth=true}},new TabPage{Text="3 配件",Content=new Scrollable{Content=acc,ExpandContentWidth=true}},new TabPage{Text="4 分格",Content=split},new TabPage{Text="5 材質",Content=mat},new TabPage{Text="6 檢查",Content=check}}};
         var preview=Preview(tabs);
         var ok=new Button{Text="確認／生成"};ok.Click+=(_,_)=>{try{Read();Planner.Build(spec);Close(true);}catch(Exception ex){MessageBox.Show(this,ex.Message,UiLocale.Text("參數檢查"));}};
         var cancel=new Button{Text="取消"};cancel.Click+=(_,_)=>Close(false);DefaultButton=ok;AbortButton=cancel;
-        var layout=new DynamicLayout{Spacing=new Size(6,7)};layout.Add(new Splitter{Orientation=Orientation.Horizontal,Position=440,Panel1=tabs,Panel2=preview},true,true);var run=new Button{Text="並排／L 型配置",Visible=allowRun};
+        var layout=new DynamicLayout{Spacing=new Size(6,7)};layout.Add(new Splitter{Orientation=Orientation.Horizontal,Position=410,Panel1=tabs,Panel2=preview},true,true);var run=new Button{Text="並排／L 型配置",Visible=allowRun};
         run.Click+=(_,_)=>{
             try{Read();Planner.Build(spec);StartRun=true;Close(true);}
             catch(Exception ex){MessageBox.Show(this,ex.Message);}

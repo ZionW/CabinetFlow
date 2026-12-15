@@ -155,15 +155,20 @@ public sealed class RunEditor : Dialog<bool>
         float low=boxes.Min(b=>b.Left),top=boxes.Max(b=>b.Bottom);
         float scale=Math.Min((canvas.Width-40)/(boxes.Max(b=>b.Right)-low),(canvas.Height-40)/(top-boxes.Min(b=>b.Top)));
         using var pen=new Pen(Colors.DarkSlateGray,3);
+        using var overheadPen=new Pen(Colors.SlateGray,1.5f){DashStyle=DashStyles.Dash};
         using var font=new Font(SystemFont.Default,13);
         for(int i=0;i<boxes.Length;i++){
             var b=boxes[i];
             var r=new RectangleF(20+(b.X-low)*scale,20+(top-b.Bottom)*scale,b.Width*scale,b.Height*scale);
             regions.Add(r);
             g.FillRectangle(i==list.SelectedIndex?Colors.LightBlue:Colors.Bisque,r);
-            g.DrawRectangle(Colors.SlateGray,r);
-            if(Positions[i].Angle==0)g.DrawLine(pen,r.Left,r.Bottom,r.Right,r.Bottom);
+            if(PlanCommand.IsOverhead(Positions[i].Spec))g.DrawRectangle(overheadPen,r);
+            else if(Positions[i].Angle==0){
+                g.DrawRectangle(Colors.SlateGray,r);
+                g.DrawLine(pen,r.Left,r.Bottom,r.Right,r.Bottom);
+            }
             else{
+                g.DrawRectangle(Colors.SlateGray,r);
                 float x=Positions[i].Angle==90?r.Right:r.Left;
                 g.DrawLine(pen,x,r.Top,x,r.Bottom);
             }

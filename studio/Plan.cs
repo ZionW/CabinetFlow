@@ -16,6 +16,24 @@ public sealed class PlanCommand : Command
             Draw(doc,s,pt);
     });
 
+    internal static bool IsOverhead(CabinetSpec spec) => spec.Kind=="廚房吊櫃";
+
+    internal static void ApplyOverheadStyle(RhinoDoc doc,ObjectAttributes attributes)
+    {
+        const string name="CFStudio - Overhead";
+        var existing=doc.Linetypes.FindName(name);
+        if(existing==null || existing.Name!=name){
+            double units=RhinoMath.UnitScale(UnitSystem.Millimeters,doc.ModelUnitSystem);
+            using var style=new Linetype{Name=name};
+            style.AppendSegment(48*units,true);
+            style.AppendSegment(28*units,false);
+            int index=doc.Linetypes.Add(style);
+            if(index<0)throw new InvalidOperationException("無法建立吊櫃虛線線型");
+            attributes.LinetypeIndex=index;
+        }else attributes.LinetypeIndex=existing.Index;
+        attributes.LinetypeSource=ObjectLinetypeSource.LinetypeFromObject;
+    }
+
     public static void Draw(RhinoDoc doc,CabinetSpec s,Point3d origin)
         =>DrawPlan(doc,s,origin,false);
 
@@ -54,10 +72,13 @@ public sealed class PlanCommand : Command
             a.SetUserString("CF.Plan","1");
 
             if(generated)a.SetUserString("CF.AutoPlan","1");
+            bool overhead=IsOverhead(s);
+            if(overhead)ApplyOverheadStyle(doc,a);
             Rect(0,0,s.Width,s.Depth);
+            if(overhead)a.LinetypeSource=ObjectLinetypeSource.LinetypeFromLayer;
             a.SetUserString("CF.Anchor",null);
             var fronts=new HashSet<(double,double,double,double)>();
-            foreach(var p in parts){
+            foreach(var p in overhead?Enumerable.Empty<Part>():parts){
                 if(p.Role is "Filler" or "Partition" or "Back" or "Blind" or "DrawerFront" ||
                     p.Role=="Carcass"&&p.Name.EndsWith("側板")){
                     if(fronts.Add((p.X,p.Y,p.Dx,p.Dy)))Rect(p.X,p.Y,p.Dx,p.Dy);
@@ -74,7 +95,7 @@ public sealed class PlanCommand : Command
                 Save(doc.Objects.AddLine(P(hinge,p.Y),P(hinge,p.Y-w),a));
                 Save(doc.Objects.AddArc(new Arc(P(end,p.Y),P(hinge+(end-hinge)/Math.Sqrt(2),p.Y-w/Math.Sqrt(2)),P(hinge,p.Y-w)),a));
             }
-            var trays=parts.Where(p=>p.Role=="Tray"||p.Name=="抽盤前板").GroupBy(p=>p.Cell);
+            var trays=(overhead?Enumerable.Empty<Part>():parts).Where(p=>p.Role=="Tray"||p.Name=="抽盤前板").GroupBy(p=>p.Cell);
             foreach(var tray in trays){
                 double swing=parts.Where(p=>p.Role=="Door").Select(p=>DoorDrawing.Width(p,parts)).DefaultIfEmpty().Max();
                 double offset=-s.Depth-swing-180;

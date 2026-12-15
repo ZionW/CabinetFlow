@@ -326,10 +326,13 @@ public sealed class SheetCommand : Command
             Title(offset,-4*s.SheetScale,$"內立面   {parts.Count(p=>p.Name=="層板")} 層板");
             a.Name="平面";
             Title(0,plan+s.Depth+3*s.SheetScale,$"平面   W{w:g} D{s.Depth:g} mm");
+            bool overhead=PlanCommand.IsOverhead(s);
+            if(overhead)PlanCommand.ApplyOverheadStyle(doc,a);
             Box(0,plan,w,s.Depth);
+            if(overhead)a.LinetypeSource=ObjectLinetypeSource.LinetypeFromLayer;
             foreach(var p in parts){
                 double x=p.X,y=p.Z-s.Elevation,b=p.Dx,d=p.Dz;
-                if(p.Role=="Counter" && s.Kitchen is "水槽" or "爐具"){a.Name="平面";Box(x,plan+p.Y,b,p.Dy);}
+                if(!overhead && p.Role=="Counter" && s.Kitchen is ("水槽" or "爐具")){a.Name="平面";Box(x,plan+p.Y,b,p.Dy);}
                 if(p.Role is "Filler" or "Door" or "DrawerFront" or "Counter" or "Frame" or "Glass" or "Blind" ||
                    (p.Role=="Shelf" && s.Cell(p.Cell).Doors=="無") || p.Role=="Partition" || p.Name.EndsWith("把手")){
                     a.Name="外立面";Box(x,y,b,d);
@@ -339,7 +342,7 @@ public sealed class SheetCommand : Command
                         if(style is "框玻璃" or "格柵")b=parts.Single(q=>q.Cell==p.Cell&&q.Name[0]==p.Name[0]&&q.Name.EndsWith("框右")).X+s.Thickness-x;
                         if(s.ShowDoorSwing)
                             foreach(var (x1,z1,x2,z2) in DoorMarks.Segments(style,right,x,y,b,d))Dashed(x1,z1,x2,z2);
-                        if(style=="上掀")continue;
+                        if(overhead||style=="上掀")continue;
                         if(style=="推拉"){a.Name="平面";Box(x,plan+p.Y,b,p.Dy);continue;}
                         double hinge=right?x+b:x,end=right?x:x+b;
 
@@ -349,7 +352,7 @@ public sealed class SheetCommand : Command
                         Save(doc.Objects.AddArc(arc,a));
                     }
                 }
-                if(p.Role is "Filler" or "Partition" or "Back" || p.Name.EndsWith("側板")&&p.Role=="Carcass"){
+                if(!overhead && (p.Role is "Filler" or "Partition" or "Back" || p.Name.EndsWith("側板")&&p.Role=="Carcass")){
                     a.Name="平面";Box(x,plan+p.Y,b,p.Dy);
                 }
                 if(p.Role is "Door" or "Frame" or "Glass" or "Blind" or "Back" or "Drawer" or "Tray")continue;

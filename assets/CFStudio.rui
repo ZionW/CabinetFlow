@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='utf-8'?>
+<RhinoUI major_ver="4" minor_ver="0" guid="c40059e5-e824-5af5-b320-c9935c855896" localize="False" default_language_id="1033" dpi_scale="100" plug_in_guid="74c84dec-9ceb-465f-a850-2208cc58c424">
+  <extend_rhino_menus />
+  <menus />
+  <tool_bar_groups>
+    <tool_bar_group guid="a6f711c4-6fb2-5914-a93d-4f8d30d1c81c" hide_single_tab="True" single_file="False" point_floating="240,180" active_tool_bar_group="2a176b99-9457-534e-a257-b8546b884e52">
+      <text>
+        <locale_1033>CFStudio</locale_1033>
+        <locale_1028>CFStudio</locale_1028>
+      </text>
+      <tool_bar_group_item guid="44324cd3-8539-55a9-8e1a-e48aa26a948f" major_version="1" minor_version="1">
+        <text>
+          <locale_1033>CFStudio</locale_1033>
+          <locale_1028>CFStudio</locale_1028>
+        </text>
+        <tool_bar_id>2a176b99-9457-534e-a257-b8546b884e52</tool_bar_id>
+      </tool_bar_group_item>
+    </tool_bar_group>
+  </tool_bar_groups>
+  <tool_bars>
+    <tool_bar guid="2a176b99-9457-534e-a257-b8546b884e52" bitmap_id="6d1ce723-6288-5a6e-bff8-e59cffe1524b" item_display_style="bitmap">
+      <text>
+        <locale_1033>CFStudio</locale_1033>
+        <locale_1028>CFStudio</locale_1028>
+      </text>
+      <tool_bar_item guid="92653e9c-2251-5813-b194-9990860a496f">
+        <text>
+          <locale_1033>Open CFStudio</locale_1033>
+          <locale_1028>開啟 CFStudio</locale_1028>
+        </text>
+        <left_macro_id>684f2431-83dc-567e-9fa8-0d978c8d4aef</left_macro_id>
+      </tool_bar_item>
+    </tool_bar>
+  </tool_bars>
+  <macros>
+    <macro_item guid="684f2431-83dc-567e-9fa8-0d978c8d4aef" bitmap_id="6d1ce723-6288-5a6e-bff8-e59cffe1524b">
+      <text>
+        <locale_1033>Open CFStudio</locale_1033>
+        <locale_1028>開啟 CFStudio 櫃體設計</locale_1028>
+      </text>
+      <button_text>
+        <locale_1033>Open CFStudio</locale_1033>
+        <locale_1028>開啟 CFStudio 櫃體設計</locale_1028>
+      </button_text>
+      <menu_text>
+        <locale_1033>Open CFStudio</locale_1033>
+        <locale_1028>開啟 CFStudio 櫃體設計</locale_1028>
+      </menu_text>
+      <tooltip>
+        <locale_1033>Open CFStudio</locale_1033>
+        <locale_1028>開啟 CFStudio 櫃體設計</locale_1028>
+      </tooltip>
+      <script>_CFStudio</script>
+    </macro_item>
+  </macros>
+  <icons>
+    <icon guid="6d1ce723-6288-5a6e-bff8-e59cffe1524b">
+      <light>&lt;svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"&gt;&lt;rect x="1" y="1" width="30" height="30" rx="6" fill="#142d42"/&gt;&lt;rect x="6.5" y="6" width="19" height="19" rx="1.4" fill="#73ddd4"/&gt;&lt;path d="M8 8h16v15H8z" fill="#142d42"/&gt;&lt;rect x="8.5" y="8.5" width="7" height="14" rx=".8" fill="#f3c078"/&gt;&lt;rect x="13" y="14" width="1" height="3" rx=".5" fill="#142d42"/&gt;&lt;path d="M17 9h6v3h-6zm0 5h6v3h-6zm0 5h6v3h-6zM8 24h2v2H8zm14 0h2v2h-2z" fill="#73ddd4"/&gt;&lt;/svg&gt;</light>
+      <dark>&lt;svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"&gt;&lt;rect x="1" y="1" width="30" height="30" rx="6" fill="#142d42"/&gt;&lt;rect x="6.5" y="6" width="19" height="19" rx="1.4" fill="#73ddd4"/&gt;&lt;path d="M8 8h16v15H8z" fill="#142d42"/&gt;&lt;rect x="8.5" y="8.5" width="7" height="14" rx=".8" fill="#f3c078"/&gt;&lt;rect x="13" y="14" width="1" height="3" rx=".5" fill="#142d42"/&gt;&lt;path d="M17 9h6v3h-6zm0 5h6v3h-6zm0 5h6v3h-6zM8 24h2v2H8zm14 0h2v2h-2z" fill="#73ddd4"/&gt;&lt;/svg&gt;</dark>
+    </icon>
+  </icons>
+  <bitmaps>
+    <small_bitmap item_width="16" item_height="16" />
+    <normal_bitmap item_width="24" item_height="24" />
+    <large_bitmap item_width="32" item_height="32" />
+  </bitmaps>
+  <scripts />
+</RhinoUI>

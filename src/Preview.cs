@@ -27,7 +27,7 @@ public sealed partial class Editor
         var expand=new CheckBox{Text="放大預覽"};
         expand.CheckedChanged+=(_,_)=>{
             if(tabs.Parent is Splitter splitter){
-                splitter.Position=expand.Checked==true?0:440;
+                splitter.Position=expand.Checked==true?0:410;
                 tabs.Visible=expand.Checked!=true;
             }
             canvas.Invalidate();
@@ -35,8 +35,9 @@ public sealed partial class Editor
         placeSocket.CheckedChanged+=(_,_)=>{
             if(placeSocket.Checked==true){view.SelectedIndex=0;doorsVisible.Checked=false;}
         };
-        layout.AddSeparateRow(view,doorsVisible,swing,expand,null);
-        layout.AddSeparateRow(dimensions,names,showDetails,placeSocket,null);
+        layout.AddSeparateRow(view,doorsVisible,swing,null);
+        layout.AddSeparateRow(dimensions,names,showDetails,null);
+        layout.AddSeparateRow(placeSocket,expand,null);
         layout.Add(canvas,true,true);
         layout.AddRow(note);
         var fit=new Button{Text="完整顯示"};
@@ -125,7 +126,8 @@ public sealed partial class Editor
             }
             bool plan=view.SelectedIndex==1;
             double height=plan?spec.Depth:spec.Height+(spec.Counter?spec.CounterThickness:0);
-            double reach=plan?parts.Where(p=>p.Role=="Door"&&spec.Cell(p.Cell).Style is not ("推拉" or "上掀"))
+            bool overhead=plan&&PlanCommand.IsOverhead(spec);
+            double reach=plan&&!overhead?parts.Where(p=>p.Role=="Door"&&spec.Cell(p.Cell).Style is not ("推拉" or "上掀"))
                 .Select(p=>DoorDrawing.Width(p,parts)).DefaultIfEmpty().Max():0;
             double allowance=plan?reach+75:0;
             scale=(float)Math.Min((canvas.Width-100)/spec.Width,(canvas.Height-64)/(height+allowance));
@@ -175,6 +177,11 @@ public sealed partial class Editor
                 Caption(spec.Width.ToString("0.#"),new PointF((x1+x2)/2,y1+13));
                 Caption(height.ToString("0.#"),new PointF(x1-23,(y1+y2)/2));
                 if(!plan)Caption($"淨寬 {widths[current]:0.#}",new PointF(X(x0+widths[current]/2),Y(height)-11));
+            }
+            if(overhead){
+                using var outline=new Pen(Colors.SlateGray,1.5f){DashStyle=DashStyles.Dash};
+                g.DrawRectangle(outline,X(0),Y(spec.Depth+35),(float)spec.Width*scale,(float)spec.Depth*scale);
+                return;
             }
             if(plan){
                 foreach(var p in parts.Where(p=>p.Role is "Carcass" or "Partition" or "Back" or "Door" or "Frame" or "Glass" or "DrawerFront" or "Tray")){
