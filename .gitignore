@@ -15,3 +15,8 @@ __pycache__/
 /dist/Sheets.3dm
 /dist/rhino-verification.json
 *.3dm.rhl
+
+# Generated project and packaged binaries
+/studio/
+/dist/CFStudio.rhp
+/dist/*.yak
